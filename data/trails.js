@@ -13,6 +13,7 @@ const trails = [
     description:
       "One of the world's most famous long-distance footpaths, the Appalachian Trail stretches from Springer Mountain in Georgia to Mount Katahdin in Maine. It passes through 14 states and offers an incredible variety of terrain — from dense forests and river valleys to exposed ridgelines and rocky summits. Thousands of thru-hikers attempt the full journey each year, while millions more enjoy day sections of this iconic trail.",
     highlights: "Dense forests, Smoky Mountains, Shenandoah Valley, White Mountains",
+    tips: "Register at a local outfitter before heading into multi-day sections. Bear canisters are required in several national parks along the route. Start northbound in late March to early April to follow the ideal weather window.",
     image: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80",
   },
   {
@@ -29,6 +30,7 @@ const trails = [
     description:
       "The Inca Trail is arguably the most famous trek in South America, threading ancient Incan roads through cloud forest and alpine tundra before arriving dramatically at the Sun Gate above Machu Picchu. Hikers pass through a series of breathtaking ruins, diverse ecosystems, and towering Andean peaks. Permits are strictly limited, so booking well in advance is essential for this unforgettable journey.",
     highlights: "Machu Picchu, Dead Woman's Pass, Inca ruins, cloud forest",
+    tips: "Permits sell out months in advance — book through a licensed operator. Altitude sickness (soroche) is common; spend at least two days acclimatising in Cusco beforehand. Bring trekking poles for steep descents.",
     image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80",
   },
   {
@@ -45,6 +47,7 @@ const trails = [
     description:
       "The Tour du Mont Blanc circles Western Europe's highest peak, passing through three countries — France, Italy, and Switzerland — across charming Alpine villages, glacier viewpoints, and lush pastures. It is widely considered one of the most beautiful long-distance walks in the world. Each stage offers spectacular views of Mont Blanc's 15,781 ft (4,810 m) summit and the surrounding massif.",
     highlights: "Mont Blanc views, Chamonix valley, Alpine villages, glacier crossings",
+    tips: "Book mountain huts (refuges) well in advance for July and August. Bring layers — temperatures plummet quickly above 2,000 m even in summer. A multi-country travel insurance policy is recommended since the route crosses three borders.",
     image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
   },
   {
@@ -61,6 +64,7 @@ const trails = [
     description:
       "Dubbed 'the finest walk in the world' by a Victorian journalist, the Milford Track winds through Fiordland National Park past pristine lakes, ancient beech forest, and thundering waterfalls — including the 580 ft (177 m) Sutherland Falls, one of the world's tallest. The trail ends at the iconic Milford Sound fjord. Numbers are strictly controlled by the New Zealand Department of Conservation.",
     highlights: "Sutherland Falls, Mackinnon Pass, Milford Sound, ancient beech forest",
+    tips: "Book through the Great Walks booking system on the DOC website — independent walkers and guided groups share separate huts. Pack a rain jacket regardless of the forecast; Fiordland receives over 7,000 mm of rain per year. Sandflies are fierce near water — carry insect repellent.",
     image: "https://images.unsplash.com/photo-1469521669194-babb45599def?w=800&q=80",
   },
   {
@@ -77,6 +81,7 @@ const trails = [
     description:
       "Named for the W-shaped path it traces through Torres del Paine National Park, this trek is a highlight of Patagonian travel. It passes beneath the iconic granite towers (Torres), through the Valle del Francés with roaring waterfalls and hanging glaciers, and alongside the stunning Grey Glacier. The ever-changing weather — sunshine, wind, and rain within a single hour — is part of the adventure.",
     highlights: "Torres del Paine, Grey Glacier, Valle del Francés, guanaco herds",
+    tips: "Wind is Patagonia's defining feature — expect 80+ km/h gusts on exposed ridges. Book refugios and campsites well ahead for the November–February peak. Layers are essential as conditions change within minutes.",
     image: "https://images.unsplash.com/photo-1531761535209-180857e963b9?w=800&q=80",
   },
   {
@@ -93,6 +98,7 @@ const trails = [
     description:
       "Australia's most famous multi-day walk traverses Cradle Mountain–Lake St Clair National Park, a UNESCO World Heritage wilderness. The track winds past glacial lakes, ancient pencil pine forests, alpine moorlands, and offers the option to summit Mount Ossa, Tasmania's highest peak. Wildlife encounters with wombats, wallabies, and echidnas are common. The track is one-directional (south) during peak season.",
     highlights: "Cradle Mountain, Dove Lake, Mount Ossa, ancient pencil pines, unique wildlife",
+    tips: "The track runs one-way (south) from November to April — you cannot walk it northbound during peak season. Ferry bookings across Lake St Clair at the southern end should be arranged in advance. Store all food securely; wildlife is habituated to people in some hut areas.",
     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
   },
   {
@@ -109,6 +115,7 @@ const trails = [
     description:
       "Africa's highest peak and the world's tallest free-standing mountain, Kilimanjaro can be climbed without technical mountaineering skills — but altitude is the great equaliser. The Lemosho Route is widely regarded as the most scenic and has the best acclimatisation profile, crossing five distinct climate zones from lush rainforest to arctic summit. On a clear day, the view from Uhuru Peak stretches hundreds of miles across the Tanzanian plains.",
     highlights: "Uhuru Peak, five climate zones, Shira Plateau, Lava Tower, glaciers",
+    tips: "Acclimatisation is everything — choose a route with at least 7 days. Drink 3–4 litres of water daily and walk slowly ('pole pole' in Swahili). A certified guide is legally required; tip your crew generously as they depend on it.",
     image: "https://images.unsplash.com/photo-1621414050946-1013f3e94f43?w=800&q=80",
   },
   {
@@ -125,6 +132,7 @@ const trails = [
     description:
       "The Camino de Santiago is a network of ancient pilgrim routes that converge on the cathedral city of Santiago de Compostela in northwest Spain, said to be the burial site of Saint James. The most popular route — the Camino Francés — begins in Saint-Jean-Pied-de-Port, France, and crosses the Pyrenees before tracking west across Spain through Pamplona, Burgos, and León. Pilgrims arrive from every corner of the world seeking adventure, reflection, or both.",
     highlights: "Pyrenees crossing, Pamplona, Meseta plains, Santiago de Compostela cathedral",
+    tips: "Collect your Credencial (pilgrim passport) before you start and get it stamped daily — you'll need at least 100 km of stamps to receive the Compostela certificate. Start early each day to beat the heat on the Meseta and to secure albergue beds. Broken-in boots are non-negotiable.",
     image: "https://images.unsplash.com/photo-1587595431973-160d0d94add1?w=800&q=80",
   },
 ];

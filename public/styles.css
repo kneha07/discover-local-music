@@ -196,6 +196,13 @@
 
 .back-link:hover { text-decoration: underline; }
 
+.hiker-tips {
+  background: #fffbeb;
+  border-left: 4px solid #f59e0b;
+  padding: 0.75rem 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
 /* ── Footer ── */
 .site-footer {
   background: #1b4332;

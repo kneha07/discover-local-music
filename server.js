@@ -132,6 +132,8 @@ app.get("/trails/:id", (req, res) => {
 
     <h2>Highlights</h2>
     <p>${trail.highlights}</p>
+
+    ${trail.tips ? `<h2>Hiker Tips</h2><p class="hiker-tips">${trail.tips}</p>` : ""}
   </div>`;
 
   res.send(layout(trail.name, body));
