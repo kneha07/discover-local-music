@@ -36,11 +36,9 @@ The following **additional** features are implemented:
 
 Here's a walkthrough of implemented required features:
 
-<img src='http://i.imgur.com/link/to/your/gif/file.gif' title='Video Walkthrough' width='' alt='Video Walkthrough' />
+<img src='walkthrough/walkthrough.gif' title='Video Walkthrough' width='1000' alt='Video Walkthrough' />
 
-<!-- Replace the src above with the actual GIF path/URL after recording -->
-<!-- Recommended tools: Kap (macOS), LICEcap (Windows/macOS), ScreenToGif (Windows) -->
-GIF created with [Kap](https://getkap.co/) for macOS
+GIF created with Playwright + ffmpeg
 
 ### What to show in the walkthrough
 1. Home page loading with all 8 trail cards
