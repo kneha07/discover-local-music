@@ -1,15 +1,15 @@
 /* ── Custom styles layered on top of PicoCSS ── */
 
 :root {
-  --trail-green: #2d6a4f;
-  --trail-light: #d8f3dc;
-  --trail-mid: #74c69d;
-  --card-radius: 12px;
+  --music-purple: #6d28d9;
+  --music-pink:   #db2777;
+  --music-light:  #ede9fe;
+  --card-radius:  12px;
 }
 
 /* ── Hero header ── */
 .site-header {
-  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #52b788 100%);
+  background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 60%, #7c3aed 100%);
   color: #fff;
   padding: 3rem 1rem 2.5rem;
   text-align: center;
@@ -42,7 +42,7 @@
   border: none;
   font-size: 0.95rem;
   outline: none;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
 .no-results {
@@ -52,8 +52,8 @@
   font-size: 1rem;
 }
 
-/* ── Trail card grid ── */
-.trail-grid {
+/* ── Event card grid ── */
+.event-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
@@ -62,7 +62,7 @@
   margin: 0 auto;
 }
 
-.trail-card {
+.event-card {
   border-radius: var(--card-radius);
   overflow: hidden;
   box-shadow: 0 2px 12px rgba(0,0,0,0.1);
@@ -73,36 +73,36 @@
   display: block;
 }
 
-.trail-card:hover {
+.event-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 24px rgba(109,40,217,0.2);
   text-decoration: none;
 }
 
-.trail-card-img {
+.event-card-img {
   width: 100%;
   height: 200px;
   object-fit: cover;
 }
 
-.trail-card-body {
+.event-card-body {
   padding: 1rem 1.25rem 1.25rem;
 }
 
-.trail-card-body h2 {
-  font-size: 1.2rem;
+.event-card-body h2 {
+  font-size: 1.15rem;
   margin: 0 0 0.25rem;
 }
 
-.trail-card-body .location {
-  font-size: 0.85rem;
-  color: var(--trail-green);
+.event-meta {
+  font-size: 0.82rem;
+  color: var(--music-purple);
   font-weight: 600;
   margin: 0 0 0.5rem;
 }
 
-.trail-card-body .description-preview {
-  font-size: 0.9rem;
+.event-description {
+  font-size: 0.88rem;
   color: var(--pico-muted-color, #666);
   margin: 0 0 0.75rem;
   display: -webkit-box;
@@ -124,20 +124,21 @@
   font-weight: 600;
   padding: 0.2rem 0.6rem;
   border-radius: 99px;
-  background: var(--trail-light);
-  color: var(--trail-green);
+  background: var(--music-light);
+  color: var(--music-purple);
 }
 
-.badge.difficulty-easy    { background: #d4edda; color: #155724; }
-.badge.difficulty-moderate { background: #fff3cd; color: #856404; }
-.badge.difficulty-strenuous { background: #f8d7da; color: #721c24; }
+.badge.genre-jazz    { background: #fef3c7; color: #92400e; }
+.badge.genre-hiphop  { background: #fce7f3; color: #9d174d; }
+.badge.genre-edm     { background: #dbeafe; color: #1e40af; }
+.badge.genre-indie   { background: #d1fae5; color: #065f46; }
+.badge.genre-other   { background: var(--music-light); color: var(--music-purple); }
 
 /* ── Detail page ── */
 .detail-hero {
   width: 100%;
   max-height: 420px;
   object-fit: cover;
-  border-radius: 0;
 }
 
 .detail-container {
@@ -150,8 +151,8 @@
   margin-bottom: 0.25rem;
 }
 
-.detail-location {
-  color: var(--trail-green);
+.detail-venue {
+  color: var(--music-purple);
   font-weight: 600;
   font-size: 1rem;
   margin-bottom: 1.25rem;
@@ -165,7 +166,7 @@
 }
 
 .meta-item {
-  background: var(--trail-light);
+  background: var(--music-light);
   border-radius: 8px;
   padding: 0.6rem 0.9rem;
 }
@@ -175,7 +176,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--trail-green);
+  color: var(--music-purple);
   margin-bottom: 0.15rem;
 }
 
@@ -189,23 +190,24 @@
   align-items: center;
   gap: 0.3rem;
   margin-bottom: 1.5rem;
-  color: var(--trail-green);
+  color: var(--music-purple);
   font-weight: 600;
   text-decoration: none;
 }
 
 .back-link:hover { text-decoration: underline; }
 
-.hiker-tips {
-  background: #fffbeb;
-  border-left: 4px solid #f59e0b;
+.lineup-box {
+  background: #fdf4ff;
+  border-left: 4px solid var(--music-pink);
   padding: 0.75rem 1rem;
   border-radius: 0 8px 8px 0;
+  font-weight: 500;
 }
 
 /* ── Footer ── */
 .site-footer {
-  background: #1b4332;
+  background: #1e1b4b;
   color: rgba(255,255,255,0.8);
   text-align: center;
   padding: 1.5rem 1rem;
@@ -214,7 +216,7 @@
 }
 
 .site-footer p { margin: 0.2rem 0; }
-.site-footer a { color: var(--trail-mid); }
+.site-footer a { color: #a78bfa; }
 .footer-sub { opacity: 0.65; }
 
 /* ── 404 ── */
@@ -223,5 +225,5 @@
   padding: 5rem 1rem;
 }
 
-.not-found h1 { font-size: 6rem; margin: 0; color: var(--trail-green); }
+.not-found h1 { font-size: 6rem; margin: 0; color: var(--music-purple); }
 .not-found p  { font-size: 1.2rem; }

@@ -1,6 +1,6 @@
 const express = require("express");
 const path = require("path");
-const trails = require("./data/trails");
+const events = require("./data/events");
 
 const app = express();
 const PORT = 3000;
@@ -9,11 +9,13 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // ── Helpers ── //
 
-function difficultyClass(difficulty) {
-  const d = difficulty.toLowerCase();
-  if (d.includes("easy")) return "difficulty-easy";
-  if (d.includes("strenuous")) return "difficulty-strenuous";
-  return "difficulty-moderate";
+function genreClass(genre) {
+  const g = genre.toLowerCase();
+  if (g.includes("jazz") || g.includes("folk") || g.includes("acoustic")) return "genre-jazz";
+  if (g.includes("hip-hop") || g.includes("r&b")) return "genre-hiphop";
+  if (g.includes("edm") || g.includes("house") || g.includes("electronic")) return "genre-edm";
+  if (g.includes("indie") || g.includes("rock") || g.includes("synth")) return "genre-indie";
+  return "genre-other";
 }
 
 function layout(title, bodyContent) {
@@ -22,14 +24,14 @@ function layout(title, bodyContent) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${title} – Trail Listicle</title>
+  <title>${title} – Local Music</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   ${bodyContent}
   <footer class="site-footer">
-    <p>🥾 Trail Listicle &mdash; ${trails.length} iconic routes across six continents</p>
+    <p>🎶 Discover Local Music &mdash; ${events.length} events near you</p>
     <p class="footer-sub">Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
   </footer>
 </body>
@@ -38,49 +40,54 @@ function layout(title, bodyContent) {
 
 // ── Routes ── //
 
-// Home — list all trails
+// Home — list all events
 app.get("/", (req, res) => {
-  const cards = trails
+  const cards = events
     .map(
-      (t) => `
-    <a class="trail-card" href="/trails/${t.id}">
-      <img class="trail-card-img" src="${t.image}" alt="${t.name}" loading="lazy" />
-      <div class="trail-card-body">
-        <h2>${t.name}</h2>
-        <p class="location">📍 ${t.location}</p>
-        <p class="description-preview">${t.description}</p>
+      (e) => `
+    <a class="event-card" href="/events/${e.id}">
+      <img class="event-card-img" src="${e.image}" alt="${e.name}" loading="lazy" />
+      <div class="event-card-body">
+        <h2>${e.name}</h2>
+        <p class="event-meta">📍 ${e.venue} &nbsp;|&nbsp; 📅 ${e.date}</p>
+        <p class="event-description">${e.description}</p>
         <div class="badges">
-          <span class="badge ${difficultyClass(t.difficulty)}">${t.difficulty}</span>
-          <span class="badge">${t.category}</span>
-          <span class="badge">${t.length}</span>
+          <span class="badge ${genreClass(e.genre)}">${e.genre}</span>
+          <span class="badge">${e.ticketPrice}</span>
+          <span class="badge">${e.venueSize}</span>
         </div>
       </div>
     </a>`
     )
     .join("\n");
 
+  const genres = [...new Set(events.map((e) => e.genre.split(" / ")[0]))];
+  const genreOptions = genres
+    .map((g) => `<option value="${g}">${g}</option>`)
+    .join("\n");
+
   const body = `
   <header class="site-header">
-    <h1>🥾 Top Hiking Trails</h1>
-    <p>Iconic routes across six continents — pick your next adventure</p>
+    <h1>🎶 Discover Local Music</h1>
+    <p>Concerts, open mic nights, and festivals near your campus</p>
     <div class="search-bar">
-      <input id="trail-search" type="search" placeholder="Search trails by name, location, or difficulty…" aria-label="Search trails" />
+      <input id="event-search" type="search" placeholder="Search by artist, venue, or genre…" aria-label="Search events" />
     </div>
   </header>
   <main>
-    <div id="trail-grid" class="trail-grid">
+    <div id="event-grid" class="event-grid">
       ${cards}
     </div>
-    <p id="no-results" class="no-results" hidden>No trails match your search.</p>
+    <p id="no-results" class="no-results" hidden>No events match your search.</p>
   </main>
   <script>
-    const input = document.getElementById('trail-search');
-    const grid  = document.getElementById('trail-grid');
+    const input = document.getElementById('event-search');
+    const grid  = document.getElementById('event-grid');
     const none  = document.getElementById('no-results');
     input.addEventListener('input', () => {
       const q = input.value.toLowerCase().trim();
       let visible = 0;
-      grid.querySelectorAll('.trail-card').forEach(card => {
+      grid.querySelectorAll('.event-card').forEach(card => {
         const match = card.textContent.toLowerCase().includes(q);
         card.style.display = match ? '' : 'none';
         if (match) visible++;
@@ -92,20 +99,20 @@ app.get("/", (req, res) => {
   res.send(layout("Home", body));
 });
 
-// Detail page for a single trail
-app.get("/trails/:id", (req, res) => {
-  const trail = trails.find((t) => t.id === req.params.id);
-  if (!trail) return res.status(404).send(notFoundPage());
+// Detail page for a single event
+app.get("/events/:id", (req, res) => {
+  const event = events.find((e) => e.id === req.params.id);
+  if (!event) return res.status(404).send(notFoundPage());
 
   const meta = [
-    { label: "Location", value: trail.location },
-    { label: "Country / Region", value: trail.country },
-    { label: "Difficulty", value: trail.difficulty },
-    { label: "Length", value: trail.length },
-    { label: "Duration", value: trail.duration },
-    { label: "Best Season", value: trail.bestSeason },
-    { label: "Category", value: trail.category },
-    { label: "Max Elevation", value: trail.elevation },
+    { label: "Venue", value: event.venue },
+    { label: "Address", value: event.address },
+    { label: "Date", value: event.date },
+    { label: "Time", value: event.time },
+    { label: "Genre", value: event.genre },
+    { label: "Ticket Price", value: event.ticketPrice },
+    { label: "Venue Size", value: event.venueSize },
+    { label: "Artists", value: event.artists },
   ]
     .map(
       (m) => `
@@ -117,26 +124,24 @@ app.get("/trails/:id", (req, res) => {
     .join("\n");
 
   const body = `
-  <img class="detail-hero" src="${trail.image}" alt="${trail.name}" />
+  <img class="detail-hero" src="${event.image}" alt="${event.name}" />
   <div class="detail-container">
-    <a class="back-link" href="/">← All Trails</a>
-    <h1>${trail.name}</h1>
-    <p class="detail-location">📍 ${trail.location}</p>
+    <a class="back-link" href="/">← All Events</a>
+    <h1>${event.name}</h1>
+    <p class="detail-venue">📍 ${event.venue} &nbsp;&bull;&nbsp; 📅 ${event.date} at ${event.time}</p>
 
     <div class="detail-meta-grid">
       ${meta}
     </div>
 
-    <h2>About This Trail</h2>
-    <p>${trail.description}</p>
+    <h2>About This Event</h2>
+    <p>${event.description}</p>
 
-    <h2>Highlights</h2>
-    <p>${trail.highlights}</p>
-
-    ${trail.tips ? `<h2>Hiker Tips</h2><p class="hiker-tips">${trail.tips}</p>` : ""}
+    <h2>Lineup</h2>
+    <p class="lineup-box">${event.lineup}</p>
   </div>`;
 
-  res.send(layout(trail.name, body));
+  res.send(layout(event.name, body));
 });
 
 // 404 — catch-all
@@ -145,8 +150,8 @@ function notFoundPage() {
     "404 Not Found",
     `<div class="not-found">
       <h1>404</h1>
-      <p>Trail not found — looks like you wandered off the map! 🗺️</p>
-      <a href="/" role="button">Back to all trails</a>
+      <p>Event not found — looks like this show was cancelled! 🎸</p>
+      <a href="/" role="button">Back to all events</a>
     </div>`
   );
 }
@@ -156,5 +161,5 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Trail Listicle running at http://localhost:${PORT}`);
+  console.log(`Local Music running at http://localhost:${PORT}`);
 });
