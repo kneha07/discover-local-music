@@ -96,6 +96,22 @@ const trails = [
     image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80",
   },
   {
+    id: "mount-kilimanjaro",
+    name: "Mount Kilimanjaro – Lemosho Route",
+    location: "Kilimanjaro Region, Tanzania",
+    country: "Tanzania",
+    difficulty: "Strenuous",
+    length: "42 miles (70 km)",
+    duration: "7–8 days",
+    bestSeason: "January–March, June–October",
+    category: "Summit",
+    elevation: "19,341 ft (Uhuru Peak)",
+    description:
+      "Africa's highest peak and the world's tallest free-standing mountain, Kilimanjaro can be climbed without technical mountaineering skills — but altitude is the great equaliser. The Lemosho Route is widely regarded as the most scenic and has the best acclimatisation profile, crossing five distinct climate zones from lush rainforest to arctic summit. On a clear day, the view from Uhuru Peak stretches hundreds of miles across the Tanzanian plains.",
+    highlights: "Uhuru Peak, five climate zones, Shira Plateau, Lava Tower, glaciers",
+    image: "https://images.unsplash.com/photo-1621414050946-1013f3e94f43?w=800&q=80",
+  },
+  {
     id: "camino-de-santiago",
     name: "Camino de Santiago",
     location: "France & Spain",
