@@ -173,6 +173,20 @@
 
 .back-link:hover { text-decoration: underline; }
 
+/* ── Footer ── */
+.site-footer {
+  background: #1b4332;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+
+.site-footer p { margin: 0.2rem 0; }
+.site-footer a { color: var(--trail-mid); }
+.footer-sub { opacity: 0.65; }
+
 /* ── 404 ── */
 .not-found {
   text-align: center;

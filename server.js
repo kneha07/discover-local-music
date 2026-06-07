@@ -28,6 +28,10 @@ function layout(title, bodyContent) {
 </head>
 <body>
   ${bodyContent}
+  <footer class="site-footer">
+    <p>🥾 Trail Listicle &mdash; ${trails.length} iconic routes across six continents</p>
+    <p class="footer-sub">Photos via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+  </footer>
 </body>
 </html>`;
 }
