@@ -62,13 +62,32 @@ app.get("/", (req, res) => {
   const body = `
   <header class="site-header">
     <h1>🥾 Top Hiking Trails</h1>
-    <p>Seven iconic routes across six continents — pick your next adventure</p>
+    <p>Iconic routes across six continents — pick your next adventure</p>
+    <div class="search-bar">
+      <input id="trail-search" type="search" placeholder="Search trails by name, location, or difficulty…" aria-label="Search trails" />
+    </div>
   </header>
   <main>
-    <div class="trail-grid">
+    <div id="trail-grid" class="trail-grid">
       ${cards}
     </div>
-  </main>`;
+    <p id="no-results" class="no-results" hidden>No trails match your search.</p>
+  </main>
+  <script>
+    const input = document.getElementById('trail-search');
+    const grid  = document.getElementById('trail-grid');
+    const none  = document.getElementById('no-results');
+    input.addEventListener('input', () => {
+      const q = input.value.toLowerCase().trim();
+      let visible = 0;
+      grid.querySelectorAll('.trail-card').forEach(card => {
+        const match = card.textContent.toLowerCase().includes(q);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      none.hidden = visible > 0;
+    });
+  </script>`;
 
   res.send(layout("Home", body));
 });

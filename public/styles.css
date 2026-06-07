@@ -29,6 +29,29 @@
   margin: 0;
 }
 
+/* ── Search bar ── */
+.search-bar {
+  margin-top: 1.25rem;
+}
+
+.search-bar input {
+  width: 100%;
+  max-width: 520px;
+  padding: 0.6rem 1rem;
+  border-radius: 99px;
+  border: none;
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.no-results {
+  text-align: center;
+  color: var(--pico-muted-color, #888);
+  padding: 2rem;
+  font-size: 1rem;
+}
+
 /* ── Trail card grid ── */
 .trail-grid {
   display: grid;
