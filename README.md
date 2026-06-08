@@ -38,7 +38,7 @@ Here's a walkthrough of implemented required features:
 
 <img src='walkthrough/walkthrough.gif' title='Video Walkthrough' width='1000' alt='Video Walkthrough' />
 
-GIF created with Playwright + ffmpeg
+
 
 ## Notes
 
